@@ -18,5 +18,5 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Validate dataset
-        run: python scripts/validate_dataset.py data/redx_seed.jsonl
+      - name: Validate full RedX dataset
+        run: python scripts/validate_dataset.py data/redx_dataset.jsonl
