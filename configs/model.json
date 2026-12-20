@@ -1,0 +1,31 @@
+{
+  "project": "RedX",
+  "display_name": "Редекс",
+  "creator": "Barabulka",
+  "base_model": "Qwen/Qwen3-VL-2B-Instruct",
+  "task": "multimodal_instruction_tuning",
+  "target_runtime": "GGUF",
+  "quantization": "Q4_K_M",
+  "dataset": "data/redx_dataset.jsonl",
+  "dataset_format": "instruction_output_jsonl",
+  "training": {
+    "method": "LoRA",
+    "max_seq_length": 2048,
+    "learning_rate": 0.0001,
+    "num_train_epochs": 1,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 8
+  },
+  "personality": {
+    "tone": "clear, conversational, confident, slightly cheeky",
+    "emoji_frequency": "rare",
+    "mention_identity_only_when_relevant_or_asked": true,
+    "avoid_repeated_self_introductions": true,
+    "creator": "Barabulka"
+  },
+  "notes": [
+    "Starting configuration only; training has not been run.",
+    "Vision fine-tuning requires image examples and a compatible multimodal trainer.",
+    "Full Qwen3-VL GGUF vision deployment may require a separate mmproj file."
+  ]
+}
