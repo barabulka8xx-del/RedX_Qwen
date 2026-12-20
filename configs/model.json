@@ -2,7 +2,7 @@
   "project": "RedX",
   "display_name": "Редекс",
   "creator": "Barabulka",
-  "base_model": "Qwen/Qwen3-VL-2B-Instruct",
+  "base_model": "Qwen/Qwen3-VL-2B-Thinking",
   "task": "multimodal_instruction_tuning",
   "target_runtime": "GGUF",
   "quantization": "Q4_K_M",
@@ -24,8 +24,9 @@
     "creator": "Barabulka"
   },
   "notes": [
-    "Starting configuration only; training has not been run.",
-    "Vision fine-tuning requires image examples and a compatible multimodal trainer.",
+    "Single base model: Qwen/Qwen3-VL-2B-Thinking. No second model merge.",
+    "Text-only RedX dataset tunes response style and identity; pretrained image and video understanding remain in the base model.",
+    "Video generation is a separate generative model/tool and cannot be added to this Qwen checkpoint by ordinary LoRA fine-tuning.",
     "Full Qwen3-VL GGUF vision deployment may require a separate mmproj file."
   ]
 }
