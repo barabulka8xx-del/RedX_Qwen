@@ -1,4 +1,4 @@
-name: Validate RedX dataset
+name: Validate RedX dataset and training setup
 
 on:
   push:
@@ -12,11 +12,15 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Validate full RedX dataset
+      - name: Validate source dataset
         run: python scripts/validate_dataset.py data/redx_dataset.jsonl
+      - name: Check training files
+        run: python scripts/check_training_setup.py
+      - name: Test dataset conversion
+        run: |
+          python scripts/prepare_swift_dataset.py --input data/redx_dataset.jsonl --output /tmp/redx_swift.jsonl
+          python -c "import json; p='/tmp/redx_swift.jsonl'; rows=[json.loads(x) for x in open(p,encoding='utf-8') if x.strip()]; assert rows and all('messages' in x for x in rows); print(f'OK: {len(rows)} chat examples')"
